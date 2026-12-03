@@ -72,8 +72,8 @@ const renderMessage = (message: TextMessage, options: RenderOptions) => {
   return <MessageUser>{message.message}</MessageUser>;
 };
 
-const renderImage = (image: IImage) => {
-  return <Image {...image} />;
+const renderImage = (image: IImage, options: RenderOptions) => {
+  return <Image onAction={options.onAction} {...image} />;
 };
 
 const renderCard = (card: ICard, options: RenderOptions) => (
