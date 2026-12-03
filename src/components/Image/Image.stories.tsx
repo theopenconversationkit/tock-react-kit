@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { action } from '@storybook/addon-actions';
 
 import Image from './Image';
 import { TockContext, useMessageMetadata } from '../../index';
 import { MessageMetadataContext } from '../../MessageMetadata';
+import { PostBackButton, UrlButton } from '../../model/buttons';
 
 const meta: Meta<typeof Image> = {
   component: Image,
@@ -23,6 +25,17 @@ export const WithDescription: Story = {
   args: {
     ...Default.args,
     alternative: 'Image of the Tock icon',
+  },
+};
+
+export const WithButtons: Story = {
+  args: {
+    ...WithDescription.args,
+    buttons: [
+      new UrlButton('Open website', 'https://doc.tock.ai'),
+      new PostBackButton('Tell me more', 'more'),
+    ],
+    onAction: action('buttonClick'),
   },
 };
 

@@ -52,4 +52,5 @@ export interface Image extends MessageBase {
   title: string;
   type: MessageType.image;
   alternative?: string;
+  buttons?: Button[];
 }

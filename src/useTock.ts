@@ -123,11 +123,17 @@ function mapCard(card: BotConnectorCard): Card {
   } as Card;
 }
 
-function mapImage(image: BotConnectorImage): Image {
+function mapImage(
+  image: BotConnectorImage,
+  buttons?: BotConnectorButton[] | null,
+): Image {
   return {
     title: image.title,
     url: image.file?.url,
     alternative: image.file?.description ?? image.file?.name,
+    buttons: (buttons ?? [])
+      .filter((button) => button.type !== 'quick_reply')
+      .map(mapButton),
     type: MessageType.image,
   } as Image;
 }
@@ -273,7 +279,7 @@ export const useTock0: (
               } else if (card) {
                 message = mapCard(card);
               } else if (image) {
-                message = mapImage(image);
+                message = mapImage(image, buttons);
               } else if (carousel) {
                 message = {
                   cards: carousel.cards.map(mapCard),
